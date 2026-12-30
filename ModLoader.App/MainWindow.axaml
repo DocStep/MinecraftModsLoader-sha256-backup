@@ -1,0 +1,283 @@
+<Window x:Class="ModLoader.App.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mods Loader" Icon="/Assets/icon.ico" Width="1120" Height="760" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E1E1E" Foreground="#E6E6E6"
+        FontFamily="Segoe UI Variable, Segoe UI" FontSize="12">
+    <Window.Styles>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#1B1B1B"/>
+            <Setter Property="Foreground" Value="#E6E6E6"/>
+            <Setter Property="CaretBrush" Value="#E6E6E6"/>
+            <Setter Property="BorderBrush" Value="#3C3C3C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="#252526"/>
+            <Setter Property="BorderBrush" Value="#3C3C3C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,8"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Foreground" Value="#9A9A9A"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Border.typeGroup">
+            <Setter Property="Background" Value="#1B1B1B"/>
+            <Setter Property="BorderBrush" Value="#3C3C3C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="8,3"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="Background" Value="#333337"/>
+            <Setter Property="Foreground" Value="#F0F0F0"/>
+            <Setter Property="BorderBrush" Value="#4A4A4A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.accent">
+            <Setter Property="Background" Value="#2D7DD2"/>
+            <Setter Property="BorderBrush" Value="#2D7DD2"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button:disabled">
+            <Setter Property="Opacity" Value="0.45"/>
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="#1B1B1B"/>
+            <Setter Property="Foreground" Value="#E6E6E6"/>
+            <Setter Property="BorderBrush" Value="#3C3C3C"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinHeight" Value="22"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ListBoxItem">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="Foreground" Value="#C8C8C8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="#2D7DD2"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="150,*">
+        <Border Grid.Column="0" Background="#252526" BorderBrush="#333337" BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <StackPanel Grid.Row="0" Margin="6,14,6,10">
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="6,0,0,12">
+                        <Image Source="/Assets/icon.png" Width="24" Height="24"/>
+                        <TextBlock Text="MODS LOADER" FontSize="14" FontWeight="Bold" Foreground="#F0F0F0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="SOURCE" Foreground="#8E8E93" FontSize="10" FontWeight="SemiBold" Margin="10,0,0,4"/>
+                    <ListBox x:Name="TabList" Background="Transparent" BorderThickness="0"
+                             SelectionChanged="TabList_SelectionChanged">
+                        <ListBoxItem Content="Collection"/>
+                        <ListBoxItem Content="Modpack"/>
+                        <ListBoxItem Content="Google Sheet"/>
+                        <ListBoxItem Content="Excel"/>
+                        <ListBoxItem Content="List"/>
+                        <ListBoxItem Content="Rebuild"/>
+                    </ListBox>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Margin="8,0,6,10" HorizontalAlignment="Left">
+                    <Button x:Name="SettingsButton" Width="34" Height="30" Padding="0" MinHeight="28"
+                            HorizontalAlignment="Left" ToolTip.Tip="Settings" Click="Settings_Click">
+                        <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="12,10,12,10" RowDefinitions="Auto,Auto,*,120" ColumnDefinitions="*,224">
+            <Border Grid.Row="0" Grid.Column="0" Classes="card" Padding="12,7">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <TextBlock Grid.Column="0" Text="Client root" Foreground="#9A9A9A" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox Grid.Column="1" x:Name="RootBox"/>
+                    <Button Grid.Column="2" x:Name="BrowseRootButton" Content="..." Margin="4,0,0,0" Padding="8,4" Click="BrowseRoot_Click"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="0" Classes="card" Margin="0,6,0,0">
+                <StackPanel>
+                    <Panel>
+                        <StackPanel x:Name="CollectionPanel">
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,4">
+                                <TextBlock Classes="label" Text="MODRINTH COLLECTION LINK OR ID" Margin="0"/>
+                                <TextBlock Text="Accepts modrinth.com/collection/... , collection id, or a dropped .url file"
+                                           Foreground="#777777" FontSize="10" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBox x:Name="CollectionBox"/>
+                        </StackPanel>
+                        <StackPanel x:Name="ListPanel" IsVisible="False">
+                            <TextBlock Classes="label" Text="MOD LIST (SLUG OR URL PER LINE, # COMMENTS)"/>
+                            <TextBox x:Name="ListTextBox" AcceptsReturn="True" Height="58" VerticalContentAlignment="Top"
+                                     TextWrapping="NoWrap" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                        </StackPanel>
+                        <StackPanel x:Name="ModpackPanel" IsVisible="False">
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,4">
+                                <TextBlock Classes="label" Text="MODRINTH MODPACK LINK" Margin="0"/>
+                                <TextBlock Text="modrinth.com/modpack/... or an exact pack version link" Foreground="#777777" FontSize="10" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBox x:Name="ModpackBox"/>
+                        </StackPanel>
+                        <StackPanel x:Name="ExcelPanel" IsVisible="False">
+                            <TextBlock Classes="label" Text="EXCEL FILE (.XLSX, FIRST SHEET; NAME | MODRINTH | VERSION)"/>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBox x:Name="ExcelBox" Grid.Column="0"/>
+                                <Button x:Name="BrowseExcelButton" Grid.Column="1" Content="..." Margin="4,0,0,0" Padding="8,4" Click="BrowseExcel_Click"/>
+                            </Grid>
+                        </StackPanel>
+                        <StackPanel x:Name="SheetPanel" IsVisible="False">
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,4">
+                                <TextBlock Classes="label" Text="GOOGLE SHEETS LINK" Margin="0"/>
+                                <TextBlock Text="shared: Anyone with the link; same row rules as Excel" Foreground="#777777" FontSize="10" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBox x:Name="SheetBox"/>
+                        </StackPanel>
+                        <StackPanel x:Name="RebuildPanel" IsVisible="False">
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,4">
+                                <TextBlock Classes="label" Text="FORCED REBUILD (PATCH JAR VERSION)" Margin="0"/>
+                                <TextBlock Text="change Minecraft compatibility metadata in a mod jar; patched jars are tracked" Foreground="#777777" FontSize="10" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                                <TextBox x:Name="JarPathBox" Grid.Column="0"/>
+                                <Button x:Name="BrowseJarButton" Grid.Column="1" Content="..." Margin="4,0,12,0" Padding="8,4" Click="BrowseJar_Click"/>
+                                <TextBlock Grid.Column="2" Text="Target MC" Foreground="#9A9A9A" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBox x:Name="PatchedMcBox" Grid.Column="3" Width="86"/>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+                                <Button x:Name="PatchJarButton" Classes="accent" Content="Patch jar" Click="PatchJar_Click"/>
+                                <TextBlock x:Name="PatchStatusText" VerticalAlignment="Center" Foreground="#9A9A9A" FontSize="10"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,2">
+                                <TextBlock Classes="label" Text="TRACKED MODIFIED MODS" Margin="0"/>
+                                <Button x:Name="RefreshTrackedButton" Content="Refresh" Padding="8,1" MinHeight="20" Click="RefreshTracked_Click"/>
+                            </StackPanel>
+                            <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                                <StackPanel x:Name="TrackedList" Spacing="2"/>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Panel>
+                    <StackPanel x:Name="LoadListRow" Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+                        <Button x:Name="LoadListButton" Content="Load list" Click="LoadList_Click"/>
+                        <TextBlock x:Name="PreviewStatusText" VerticalAlignment="Center" Foreground="#9A9A9A" FontSize="10"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="0" x:Name="PreviewCard" Classes="card" Margin="0,6,0,0">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Classes="label" Text="MODS TO DOWNLOAD" Margin="0" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" HorizontalAlignment="Right">
+                            <TextBox x:Name="AddModBox" Width="110" MinHeight="26" Padding="6,2" PlaceholderText="slug or URL" KeyDown="AddModBox_KeyDown"/>
+                            <Button x:Name="AddModButton" Content="Add" Padding="8,2" MinHeight="24" Click="AddMod_Click"/>
+                            <Button x:Name="ImportTargetButton" Content="Import pack" Padding="8,2" MinHeight="24" Click="ImportTarget_Click"/>
+                            <Button x:Name="ExportTargetButton" Content="Export pack" Padding="8,2" MinHeight="24" Click="ExportTarget_Click"/>
+                            <Button x:Name="SelectAllButton" Content="All" Padding="8,2" MinHeight="24" Click="SelectAll_Click"/>
+                            <Button x:Name="SelectNoneButton" Content="None" Padding="8,2" MinHeight="24" Click="SelectNone_Click"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Grid.Row="1" ColumnDefinitions="44,44,*,170,26" Margin="0,4,0,0">
+                        <TextBlock Grid.Column="0" Text="WANT" Foreground="#9A9A9A" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="GET" Foreground="#9A9A9A" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="2" Text="MOD / PACK" Foreground="#9A9A9A" FontSize="10" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                        <Button Grid.Column="3" x:Name="SortAvailabilityButton" Content="Availability" Click="SortAvailability_Click"
+                                Background="Transparent" BorderThickness="0" Foreground="#9A9A9A" FontSize="10" FontWeight="SemiBold"
+                                MinHeight="18" Padding="8,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/>
+                    </Grid>
+                    <Border Grid.Row="2" Background="#1B1B1B" BorderBrush="#3C3C3C" BorderThickness="1"
+                            CornerRadius="6" Padding="6,4" Margin="0,3,0,0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="PreviewList" Spacing="0"/>
+                        </ScrollViewer>
+                    </Border>
+                    <TextBlock Grid.Row="2" x:Name="EmptyPreviewText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Foreground="#777777" FontSize="11" Text="Load a list to choose mods before downloading"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Classes="card" Margin="6,0,0,0">
+                <StackPanel>
+                    <TextBlock Classes="label" Text="VERSION"/>
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+                        <TextBox x:Name="McVersionBox" Grid.Column="0"/>
+                        <Button x:Name="LatestButton" Grid.Column="1" Content="Latest" Margin="4,0,0,0" Padding="8,4" Click="LatestButton_Click"/>
+                    </Grid>
+                    <TextBlock Classes="label" Text="LOADER"/>
+                    <ComboBox x:Name="LoaderCombo" HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
+                    <TextBlock Classes="label" Text="TYPES AND CLEAN"/>
+                    <Border Classes="typeGroup" Margin="0,0,0,4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <CheckBox Grid.Column="0" x:Name="ChkMods" Content="Mods"/>
+                            <CheckBox Grid.Column="1" x:Name="ChkCleanMods" Content="Clean" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </Border>
+                    <Border Classes="typeGroup" Margin="0,0,0,4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <CheckBox Grid.Column="0" x:Name="ChkResourcepacks" Content="Resourcepacks"/>
+                            <CheckBox Grid.Column="1" x:Name="ChkCleanResourcepacks" Content="Clean" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </Border>
+                    <Border Classes="typeGroup" Margin="0,0,0,8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <CheckBox Grid.Column="0" x:Name="ChkShaders" Content="Shaders"/>
+                            <CheckBox Grid.Column="1" x:Name="ChkCleanShaders" Content="Clean" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </Border>
+                    <TextBlock Classes="label" Text="OPTIONS"/>
+                    <CheckBox x:Name="ChkDeps" Content="Required dependencies" Margin="0,2"/>
+                    <CheckBox x:Name="ChkReleases" Content="Releases only" Margin="0,2"/>
+                    <CheckBox x:Name="ChkAutoRebuild" Content="Auto rebuild mods" Margin="0,2"/>
+                    <StackPanel x:Name="ActionsCard" Spacing="6" Margin="0,10,0,0">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Button Grid.Column="0" x:Name="DownloadButton" Classes="accent" Content="Download" Height="30" Click="Download_Click"/>
+                            <Button Grid.Column="1" x:Name="CancelButton" Content="Cancel" Width="68" Height="30" Margin="6,0,0,0"
+                                    IsEnabled="False" Click="Cancel_Click"/>
+                        </Grid>
+                        <ProgressBar x:Name="Progress" Height="8" CornerRadius="4"
+                                     VerticalAlignment="Center" IsIndeterminate="True" IsVisible="False" Foreground="#2D7DD2"/>
+                        <TextBlock x:Name="StatusText" Foreground="#9A9A9A" FontSize="10"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxLines="2"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="3" Grid.ColumnSpan="2" Classes="card" Margin="0,6,0,0" Padding="8,6">
+                <ScrollViewer x:Name="LogScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <SelectableTextBlock x:Name="LogText" Foreground="#B8B8B8" FontFamily="Consolas" FontSize="11" TextWrapping="NoWrap"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

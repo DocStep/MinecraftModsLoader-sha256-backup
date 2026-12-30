@@ -1,6 +1,24 @@
-/*/
-/*.md
-/*.txt
+# Ignore everything at the repo root, whitelist the actual project layout.
+/*
+!/.gitignore
+!/ModLoader.App/
+!/ModLoader.Cli/
+!/ModLoader.Core/
+!/ModLoader.Tests/
+!/ModLoader.slnx
+!/cmd/
 
-/!src/
-/!ModsLoader/
+# Build / tool / temp output
+bin/
+obj/
+temp/
+.vs/
+*.user
+*.suo
+
+# Local downloads / runtime data
+Downloads/
+
+# Local prompts and agent notes
+prompt*.md
+AGENTS.md
